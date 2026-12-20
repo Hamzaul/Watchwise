@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watchwise — Explainable Cinema Discovery</title>
+  <link rel="icon" type="image/png" href="/static/logo.png" />
+  <link rel="stylesheet" href="/static/style.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+  />
+
+  <!-- ECharts + ECharts-GL -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts-gl@2.0.9/dist/echarts-gl.min.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar">
+    <a href="#" class="brand">
+      <img src="/static/logo.png" alt="Watchwise Owl Logo" class="brand-logo" />
+      <span class="brand-name">
+        <span class="brand-watch">Watch</span><span class="brand-wise">wise</span>
+      </span>
+    </a>
+
+    <nav class="nav-tabs" role="tablist">
+      <button type="button" class="nav-tab active" data-view="view-discover" role="tab" aria-selected="true">Curated Matches</button>
+      <button type="button" class="nav-tab" data-view="view-atlas" role="tab" aria-selected="false">Catalogue Atlas</button>
+      <button type="button" class="nav-tab" data-view="view-pipeline" role="tab" aria-selected="false">The Algorithm</button>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="ghost-btn" id="exportCsvBtn" title="Export CSV">Export CSV</button>
+      <button type="button" class="filter-btn" id="openDrawer">
+        <span>Discovery Filters</span>
+        <span class="badge" id="activeFilterCount">4</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- VIEW 1: CURATED MATCHES -->
+    <section id="view-discover" class="view active" role="tabpanel">
+      <div class="hero">
+        <div>
+          <span class="eyebrow" id="modeEyebrow">SIMILAR TO A REFERENCE TITLE</span>
+          <h1 id="heroHeading">Movies like <span>Avatar</span></h1>
+        </div>
+        <div class="kpi-strip" id="kpiStrip">
+          <div class="kpi-item"><small>Passed Filters</small><strong id="statPassed">—</strong></div>
+          <div class="kpi-item"><small>Shown Below</small><strong id="statShown">—</strong></div>
+          <div class="kpi-item"><small>Avg Rating</small><strong id="statRating">—</strong></div>
+          <div class="kpi-item"><small>Avg Similarity</small><strong id="statSim">—</strong></div>
+        </div>
+      </div>
+
+      <!-- Sort & Quick Preset Bar -->
+      <div class="toolbar">
+        <div class="preset-chips" id="presetBar">
+          <button type="button" class="chip" data-kw="space, alien, futuristic" data-genres="Science Fiction">🚀 Space Adventure</button>
+          <button type="button" class="chip" data-kw="friendship, family" data-genres="Family,Comedy">🏡 Feel-Good Family</button>
+          <button type="button" class="chip" data-kw="detective, murder" data-genres="Crime,Thriller">🕵️ Dark Detective</button>
+        </div>
+
+        <div class="sort-group">
+          <span>Sort:</span>
+          <button type="button" class="sort-btn active" data-sort="fit">Best Fit</button>
+          <button type="button" class="sort-btn" data-sort="rating">Highest Rated</button>
+          <button type="button" class="sort-btn" data-sort="newest">Newest</button>
+        </div>
+      </div>
+
+      <div id="warningBanner" class="warning-box hidden"></div>
+      <div class="card-grid" id="cardGrid"></div>
+    </section>
+
+    <!-- VIEW 2: CATALOGUE ATLAS -->
+    <section id="view-atlas" class="view" role="tabpanel">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">INTERACTIVE 3D DATASET TELEMETRY</span>
+          <h1>Catalogue <span>Atlas</span></h1>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-item"><small>Catalogue</small><strong id="catTotal">—</strong></div>
+          <div class="kpi-item"><small>Genres</small><strong id="catGenres">—</strong></div>
+          <div class="kpi-item"><small>Release Span</small><strong id="catYears">—</strong></div>
+          <div class="kpi-item"><small>Mean Rating</small><strong id="catMean">—</strong></div>
+        </div>
+      </div>
+
+      <!-- Full-Width Interactive 3D Bar Landscape -->
+      <div class="atlas-card" style="margin-top: 2rem;">
+        <div class="atlas-card-head">
+          <div>
+            <h3>3D Cinema Landscape: Genre × Decade</h3>
+            <p class="atlas-sub">Drag to orbit in 3D • Scroll to zoom • Hover pillars for exact counts</p>
+          </div>
+          <button type="button" class="ghost-btn" id="toggleAutoRotate">Pause 3D Orbit</button>
+        </div>
+        <div id="chart3DLandscape" class="chart-3d-box"></div>
+      </div>
+
+      <!-- Bottom Row: Animated Nightingale Rose + Smooth Area Timeline -->
+      <div class="atlas-grid">
+        <div class="atlas-card">
+          <h3>Genre Share (Animated Radial Rose)</h3>
+          <div id="chartGenreRose" class="chart-2d-box"></div>
+        </div>
+        <div class="atlas-card">
+          <h3>Release Velocity by Decade</h3>
+          <div id="chartDecadeArea" class="chart-2d-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: THE ALGORITHM -->
+    <section id="view-pipeline" class="view" role="tabpanel">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">TRANSPARENT RANKING ENGINE</span>
+          <h1>How <span>Watchwise</span> Thinks</h1>
+        </div>
+      </div>
+
+      <div class="pipeline-grid">
+        <div class="step-card" data-tilt>
+          <span class="step-num">01</span>
+          <h3>Understand Content</h3>
+          <p>Genres, plot keywords, and synopses are vectorized via TF-IDF (up to 30,000 features) so distinctive terms outweigh generic words.</p>
+        </div>
+        <div class="step-card" data-tilt>
+          <span class="step-num">02</span>
+          <h3>Measure Similarity</h3>
+          <p>Cosine similarity computes the angular distance between your reference film (or mood vector) and every movie in the catalogue.</p>
+        </div>
+        <div class="step-card" data-tilt>
+          <span class="step-num">03</span>
+          <h3>Enforce Constraints</h3>
+          <p>Selected genres (AND logic), minimum rating, release year, and runtime bounds act as strict filters before scoring.</p>
+        </div>
+        <div class="step-card" data-tilt>
+          <span class="step-num">04</span>
+          <h3>80/20 Bayesian Re-Rank</h3>
+          <p>Overall Fit blends 80% normalized content relevance with 20% Bayesian quality (m = 100 votes) to prevent low-vote outliers.</p>
+        </div>
+        <div class="step-card" data-tilt>
+          <span class="step-num">05</span>
+          <h3>Explainable Cards</h3>
+          <p>Every recommendation surfaces exact shared genres, intersecting plot themes, similarity percentage, and audience score.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slide-Over Discovery Drawer -->
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="filter-drawer" id="drawer" aria-label="Discovery Settings">
+    <div class="drawer-header">
+      <h2>Discovery Settings</h2>
+      <button type="button" id="closeDrawer" class="close-btn" aria-label="Close drawer">&times;</button>
+    </div>
+
+    <div class="mode-switch">
+      <button type="button" class="mode-opt active" data-mode="similar">Similar to a Movie</button>
+      <button type="button" class="mode-opt" data-mode="taste">Match My Taste</button>
+    </div>
+
+    <div id="similarInputGroup" class="field">
+      <label for="refMovieInput">Reference Movie</label>
+      <input list="movieTitlesList" id="refMovieInput" value="Avatar" placeholder="Type a movie title..." />
+      <datalist id="movieTitlesList"></datalist>
+    </div>
+
+    <div id="tasteInputGroup" class="field hidden">
+      <label for="keywordsInput">Themes or Keywords</label>
+      <input type="text" id="keywordsInput" placeholder="e.g. space, alien, futuristic" />
+    </div>
+
+    <div class="field">
+      <label>Must Include Genres (AND logic)</label>
+      <div class="genre-selector" id="genreSelector"></div>
+    </div>
+
+    <div class="field">
+      <label for="minRating">Minimum Rating: <strong id="ratingVal">6.0</strong> / 10</label>
+      <input type="range" id="minRating" min="0" max="10" step="0.5" value="6.0" />
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="minYear">From Year</label>
+        <input type="number" id="minYear" value="2000" />
+      </div>
+      <div class="field">
+        <label for="maxYear">To Year</label>
+        <input type="number" id="maxYear" value="2017" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="maxRuntime">Max Runtime: <strong id="runtimeVal">180</strong> min</label>
+      <input type="range" id="maxRuntime" min="60" max="300" step="10" value="180" />
+    </div>
+
+    <div class="field">
+      <label for="topN">Results Count: <strong id="topNVal">10</strong></label>
+      <input type="range" id="topN" min="3" max="20" step="1" value="10" />
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" id="resetBtn" class="ghost-btn">Reset</button>
+      <button type="button" id="applyBtn" class="filter-btn" style="flex:1; justify-content:center;">Update Matches</button>
+    </div>
+  </aside>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
