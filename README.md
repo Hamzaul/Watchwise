@@ -23,8 +23,7 @@ An interactive content-based movie recommendation and 3D dataset telemetry web a
 
 <br>
 
-<!-- Optional: Add a screenshot named Dashboard.png in your root folder to display it here -->
-<!-- <img src="Dashboard.png" alt="Watchwise Cinema Discovery Dashboard" width="850"> -->
+<img src="Dashboard.png" alt="Customer Churn Predictor dashboard" width="850">
 
 </div>
 
