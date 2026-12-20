@@ -6,19 +6,19 @@
 
 An interactive content-based movie recommendation and 3D dataset telemetry web app built with Python, TF-IDF, Cosine Similarity, and FastAPI.
 
-[![Live Demo](https://shields.io)](https://onrender.com)
-[![GitHub Repo](https://shields.io)](https://github.com)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://watchwise.onrender.com)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-WatchWise-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Hamzaul/WatchWise)
 
-![Python](https://shields.io)
-![FastAPI](https://shields.io)
-![Scikit-learn](https://shields.io)
-![NumPy](https://shields.io)
-![Pandas](https://shields.io)
-![HTML5](https://shields.io)
-![CSS3](https://shields.io)
-![JavaScript](https://shields.io)
-![ECharts](https://shields.io)
-![Render](https://shields.io)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![ECharts](https://img.shields.io/badge/ECharts-AA344D?style=for-the-badge&logo=apacheecharts&logoColor=white)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)
 
 
 <br>
