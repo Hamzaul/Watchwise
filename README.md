@@ -6,7 +6,7 @@
 
 An interactive content-based movie recommendation and 3D dataset telemetry web app built with Python, TF-IDF, Cosine Similarity, and FastAPI.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://watchwise.onrender.com)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)]([https://watchwise.onrender.com](https://watchwise-loth.onrender.com))
 [![GitHub Repo](https://img.shields.io/badge/GitHub-WatchWise-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Hamzaul/WatchWise)
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
